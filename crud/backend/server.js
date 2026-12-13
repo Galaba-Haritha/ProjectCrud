@@ -1,10 +1,15 @@
 const express = require("express");
-//const cors = require("cors");
+const cors = require("cors");
 
 const app = express();
 
 // parse requests of content-type - application/json
 app.use(express.json());
+app.use(cors({ 
+origin: "http://52.64.104.151", 
+methods: ["GET", "POST", "PUT", "DELETE"], 
+allowedHeaders: ["Content-Type"] 
+}));
 
 // parse requests of content-type - application/x-www-form-urlencoded
 app.use(express.urlencoded({ extended: true }));
